@@ -10,12 +10,19 @@ pub fn process_part1(input: &str) -> String {
     }
     frequency_sort(&mut ids);
     let result = ids[0] * ids[1] * ids[2];
-    println!("This is input: {:?}", ids);
     result.to_string()
 }
 
-pub fn process_part2(_input: &str) -> String {
-    let result = 0;
+pub fn process_part2(input: &str) -> String {
+    let lines = read_lines(input);
+    let mut ids: Vec<i32> = Vec::new();
+    for line in lines {
+        let id = line.parse::<i32>().unwrap();
+        ids.push(id);
+    }
+    frequency_sort(&mut ids);
+    let l = ids.len();
+    let result = ids[l - 1] * ids[l - 2] * ids[l - 3];
     result.to_string()
 }
 
