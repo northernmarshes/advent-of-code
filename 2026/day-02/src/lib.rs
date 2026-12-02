@@ -31,9 +31,43 @@ pub fn process_part1(input: &str) -> String {
     result.to_string()
 }
 
-pub fn process_part2(_input: &str) -> String {
+pub fn process_part2(input: &str) -> String {
     let result = 0;
+    let program: Vec<char> = read_lines(input)[0].chars().collect();
+    for instruction in program {
+        let distance = calculate_distance(instruction, 'r');
+        println!("The distance between {} and r is {}", instruction, distance);
+    }
     result.to_string()
+}
+
+fn calculate_distance(one: char, two: char) -> usize {
+    let wheel: Vec<char> = vec!['r', 'o', 'y', 'g', 'b', 'v'];
+    let mut index_1: usize = 0;
+    let mut index_2: usize = 0;
+    let distance: usize;
+
+    for (i, char) in wheel.iter().enumerate() {
+        if &one == char {
+            index_1 = i;
+        }
+    }
+
+    for (i, char) in wheel.iter().enumerate() {
+        if &two == char {
+            index_2 = i;
+        }
+    }
+
+    if index_1 < index_2 {
+        distance = index_2 - index_1;
+    } else if index_1 == index_2 {
+        distance = 0;
+    } else {
+        distance = index_2 + (6 - index_1);
+    }
+
+    distance
 }
 
 pub fn read_lines(name: &str) -> Vec<String> {
@@ -59,6 +93,6 @@ mod tests {
     fn part2_works() {
         let input = "./sample.txt";
         let result = process_part2(input);
-        assert_eq!(result, "0");
+        assert_eq!(result, "32");
     }
 }
