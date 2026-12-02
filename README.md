@@ -2,7 +2,7 @@
 
 |Year|Stars|Language|
 |:--:|:--:|:--:|
-|2026|||
+|2026|$\color{#ffff66}\large{\textbf{3☆}}$ /24☆|Rust|
 |2025|$\color{#ffff66}\large{\textbf{15☆}}$ /24☆|Python|
 |2024|$\color{#ffff66}\large{\textbf{10☆}}$ /50☆|Python|
 |2023|$\color{#ffff66}\large{\textbf{5☆}}$ /50☆|Rust|
