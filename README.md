@@ -15,7 +15,7 @@
 |2016|||
 |2015|||
 
-#### Total stars: $\color{#ffff66}\large{\textbf{52☆}}$
+#### Total stars: $\color{#ffff66}\large{\textbf{55☆}}$
 
 ## Automation
 
