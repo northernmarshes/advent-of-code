@@ -1,4 +1,4 @@
-use day_2026::process_part2;
+use day_02::process_part2;
 
 fn main() {
     // let file = "./input.txt";

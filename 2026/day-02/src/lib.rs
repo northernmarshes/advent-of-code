@@ -1,44 +1,37 @@
 use std::fs::read_to_string;
 
-pub struct Color {
-    pub code: String,
-    pub position: u8,
-}
-
 pub fn process_part1(input: &str) -> String {
-    let result = 0;
+    let mut result = 0;
+    let program: Vec<char> = read_lines(input)[0].chars().collect();
+    let mut previous: &char = &'r';
+    let mut previous_index: usize = 0;
+    let mut distance: usize;
 
-    // Initialize colors
-    let red: Color = Color {
-        code: "r".to_string(),
-        position: 0,
-    };
-    let orange: Color = Color {
-        code: "o".to_string(),
-        position: 1,
-    };
-    let yellow: Color = Color {
-        code: "y".to_string(),
-        position: 2,
-    };
-    let green: Color = Color {
-        code: "g".to_string(),
-        position: 3,
-    };
-    let blue: Color = Color {
-        code: "b".to_string(),
-        position: 4,
-    };
-    let violet: Color = Color {
-        code: "r".to_string(),
-        position: 5,
-    };
+    let wheel: Vec<char> = vec!['r', 'o', 'y', 'g', 'b', 'v'];
 
-    let wheel: Vec<Color> = vec![red, orange, yellow, green, blue, violet];
+    for instruction in &program {
+        for (i, c) in wheel.iter().enumerate() {
+            if instruction == c {
+                if previous_index == i {
+                    distance = 6;
+                } else if previous_index > i {
+                    distance = i + (6 - previous_index);
+                } else {
+                    distance = i - previous_index;
+                }
+
+                println!("A distance from {} to {} is {}", previous, c, distance);
+                previous = c;
+                previous_index = i;
+                result += distance;
+            }
+        }
+    }
+
     result.to_string()
 }
 
-pub fn process_part2(input: &str) -> String {
+pub fn process_part2(_input: &str) -> String {
     let result = 0;
     result.to_string()
 }
