@@ -1,14 +1,24 @@
 use std::collections::HashMap;
 use std::fs::read_to_string;
 
-pub struct Point {
-    pub x: u32,
-    pub y: u32,
-}
+// pub struct Point {
+//     pub x: usize,
+//     pub y: usize,
+// }
+//
+// impl Point {
+//     fn new(x: &usize, y: &usize) -> Point {
+//         Point {
+//             x: x.clone(),
+//             y: y.clone(),
+//         }
+//     }
+// }
 
 pub fn process_part1(input: &str) -> String {
-    let result = 0;
     let matrix = map2binary(input);
+    let result = find_squares(matrix);
+
     // for line in matrix {
     //     for num in line {
     //         println!("{:?}", num.to_string());
@@ -24,27 +34,34 @@ pub fn process_part1(input: &str) -> String {
     result.to_string()
 }
 
-pub fn find_squares(matrix: Vec<Vec<i8>>, coordinates: Point) -> u32 {
+pub fn find_squares(matrix: Vec<Vec<i8>>) -> u32 {
     let mut submatrixes: u32 = 0;
 
     let height = matrix.len();
     let width = matrix[0].len();
 
-    let mut m: HashMap<Point, usize> = HashMap::new();
+    let mut m: HashMap<(usize, usize), u32> = HashMap::new();
 
     for i in 0..height {
         for j in 0..width {
             if matrix[i][j] == 1 {
                 for k in (j + 1)..width {
                     if matrix[i][k] == 1 {
-                        m(j, k) += 1;
+                        // let p = Point::new(&j, &k);
+                        // m.insert((j, k), 1);
+                        m.entry((j, k))
+                            .and_modify(|couter| *couter += 1)
+                            .or_insert(1);
+                        // m[(j, k)] += 1;
                     }
                 }
             }
         }
     }
-    let result: u32 = 3;
-    result
+    for (u, _it) in &m {
+        submatrixes += (m[u] * (m[u] - 1)) / 2;
+    }
+    submatrixes
 }
 
 pub fn map2binary(input: &str) -> Vec<Vec<i8>> {
