@@ -1,4 +1,3 @@
-// use std::collections::HashMap;
 use std::fs::read_to_string;
 
 pub fn process_part1(input: &str) -> String {
@@ -6,38 +5,26 @@ pub fn process_part1(input: &str) -> String {
 }
 
 pub fn find_squares(matrix: Vec<Vec<i8>>) -> u32 {
-    // let mut submatrixes: u32 = 0;
     let mut res: u32 = 0;
 
-    let len = matrix.len();
+    let l = matrix.len();
 
-    // let mut m: HashMap<(usize, usize), u32> = HashMap::new();
-
-    for i in 0..len {
-        for j in 0..len {
+    for i in 0..l {
+        for j in 0..l {
             if matrix[i][j] == 1 {
-                for k in (j + 1)..len {
+                for k in (j + 1)..l {
                     let side = k - j;
-                    if matrix[i][k] == 1 && i + side < len {
-                        if matrix[i + side][j] == 1 && matrix[i + side][k] == 1 {
-                            res += 1;
-                        }
-
-                        // if matrix[i][k] == 1 {
+                    if matrix[i][k] == 1
+                        && i + side < l
+                        && matrix[i + side][j] == 1
+                        && matrix[i + side][k] == 1
+                    {
+                        res += 1;
                     }
-
-                    // m.entry((j, k))
-                    //     .and_modify(|couter| *couter += 1)
-                    //     .or_insert(1);
                 }
             }
         }
     }
-    // for u in m.keys() {
-    //     println!("It's the u and m[u]: {:?}{}", u, m[u]);
-    //     submatrixes += (m[u] * (m[u] - 1)) / 2;
-    // }
-    // submatrixes
     res
 }
 
