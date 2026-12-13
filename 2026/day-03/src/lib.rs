@@ -98,18 +98,83 @@ pub fn read_lines(name: &str) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
+    // One
     #[test]
-    fn part1_works() {
-        let input = "./sample.txt";
+    fn part1_works_01_1() {
+        let input = "./sample_01_1.txt";
         let result = process_part1(input);
-        assert_eq!(result, "0");
+        assert_eq!(result, "1");
     }
 
     #[test]
-    fn part2_works() {
-        let input = "./sample.txt";
-        let result = process_part2(input);
-        assert_eq!(result, "0");
+    fn part1_works_01_2() {
+        let input = "./sample_01_2.txt";
+        let result = process_part1(input);
+        assert_eq!(result, "1");
     }
+
+    #[test]
+    fn part1_works_01_3() {
+        let input = "./sample_01_3.txt";
+        let result = process_part1(input);
+        assert_eq!(result, "1");
+    }
+
+    #[test]
+    fn part1_works_01_4() {
+        let input = "./sample_01_4.txt";
+        let result = process_part1(input);
+        assert_eq!(result, "1");
+    }
+
+    //Two
+    #[test]
+    fn part1_works_02_1() {
+        let input = "./sample_02_1.txt";
+        let result = process_part1(input);
+        assert_eq!(result, "2");
+    }
+
+    #[test]
+    fn part1_works_02_2() {
+        let input = "./sample_02_2.txt";
+        let result = process_part1(input);
+        assert_eq!(result, "2");
+    }
+
+    #[test]
+    fn part1_works_02_3() {
+        let input = "./sample_02_3.txt";
+        let result = process_part1(input);
+        assert_eq!(result, "2");
+    }
+
+    #[test]
+    fn part1_works_02_4() {
+        let input = "./sample_02_4.txt";
+        let result = process_part1(input);
+        assert_eq!(result, "2");
+    }
+    //Five
+    #[test]
+    fn part1_works_05() {
+        let input = "./sample_05.txt";
+        let result = process_part1(input);
+        assert_eq!(result, "5");
+    }
+
+    //Thirty
+    #[test]
+    fn part1_works_30() {
+        let input = "./sample_30.txt";
+        let result = process_part1(input);
+        assert_eq!(result, "30");
+    }
+
+    // #[test]
+    // fn part2_works() {
+    //     let input = "./sample.txt";
+    //     let result = process_part2(input);
+    //     assert_eq!(result, "0");
+    // }
 }
