@@ -1,22 +1,28 @@
 use std::fs::read_to_string;
 
 pub fn process_part1(input: &str) -> String {
-    find_squares(map2binary(input)).to_string()
+    find_squares(&map2binary(input)).to_string()
 }
 
 pub fn process_part2(input: &str) -> String {
-    let result = 0;
-    let matrix = map2binary(input);
+    let mut result = 0;
+    let mut matrix = map2binary(input);
     for line in &matrix {
         println!("{:?}", line);
     }
 
-    let matrix2 = rotate_matrix(matrix);
+    for i in 0..(matrix.len()) {
+        matrix = rotate_matrix(matrix.clone());
 
-    println!("\n");
+        println!("\n");
 
-    for line in &matrix2 {
-        println!("{:?}", line);
+        for line in &matrix {
+            println!("{:?}", line);
+        }
+
+        let sqares_found = find_squares(&matrix);
+        println!("Adding{}", sqares_found);
+        result += sqares_found;
     }
     result.to_string()
 }
@@ -76,7 +82,8 @@ pub fn rotate_matrix(mut matrix: Vec<Vec<i8>>) -> Vec<Vec<i8>> {
     matrix
 }
 
-pub fn find_squares(matrix: Vec<Vec<i8>>) -> u32 {
+pub fn find_squares(matrix: &Vec<Vec<i8>>) -> u32 {
+    let matrix = matrix.clone();
     let mut res: u32 = 0;
 
     let l = matrix.len();
