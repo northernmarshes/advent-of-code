@@ -4,6 +4,76 @@ pub fn process_part1(input: &str) -> String {
     find_squares(map2binary(input)).to_string()
 }
 
+pub fn process_part2(input: &str) -> String {
+    let result = 0;
+    let matrix = map2binary(input);
+    for line in &matrix {
+        println!("{:?}", line);
+    }
+
+    let matrix2 = rotate_matrix(matrix);
+
+    println!("\n");
+
+    for line in &matrix2 {
+        println!("{:?}", line);
+    }
+    result.to_string()
+}
+
+pub fn rotate_matrix(mut matrix: Vec<Vec<i8>>) -> Vec<Vec<i8>> {
+    let mut m = matrix.len();
+    let mut n = matrix[0].len();
+    let mut row = 0;
+    let mut col = 0;
+    let mut curr;
+
+    while row < m && col < n {
+        if row + 1 == m || col + 1 == n {
+            break;
+        }
+
+        let mut prev = matrix[row + 1][col];
+
+        // Top row
+        for i in col..n {
+            curr = matrix[i][n - 1];
+            matrix[row][i] = prev;
+            prev = curr;
+        }
+        row += 1;
+
+        // Right
+        for i in row..m {
+            curr = matrix[i][n - 1];
+            matrix[i][n - 1] = prev;
+            prev = curr;
+        }
+        n -= 1;
+
+        // Bottom
+        if row < m {
+            for i in ((n - 1)..(col - 1)).rev() {
+                curr = matrix[m - 1][i];
+                matrix[m - 1][i] = prev;
+                prev = curr;
+            }
+        }
+        m -= 1;
+
+        // Left
+        if col < n {
+            for i in ((m - 1)..(row - 1)).rev() {
+                curr = matrix[i][col];
+                matrix[i][col] = prev;
+                prev = curr;
+            }
+        }
+        col += 1;
+    }
+    matrix
+}
+
 pub fn find_squares(matrix: Vec<Vec<i8>>) -> u32 {
     let mut res: u32 = 0;
 
@@ -44,11 +114,6 @@ pub fn map2binary(input: &str) -> Vec<Vec<i8>> {
         matrix.push(l);
     }
     matrix
-}
-
-pub fn process_part2(_input: &str) -> String {
-    let result = 0;
-    result.to_string()
 }
 
 pub fn read_lines(name: &str) -> Vec<String> {
