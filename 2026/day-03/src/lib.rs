@@ -132,28 +132,28 @@ mod tests {
     // One
     #[test]
     fn part1_works_01_1() {
-        let input = "./sample_01_1.txt";
+        let input = "./samples/sample_01_1.txt";
         let result = process_part1(input);
         assert_eq!(result, "1");
     }
 
     #[test]
     fn part1_works_01_2() {
-        let input = "./sample_01_2.txt";
+        let input = "./samples/sample_01_2.txt";
         let result = process_part1(input);
         assert_eq!(result, "1");
     }
 
     #[test]
     fn part1_works_01_3() {
-        let input = "./sample_01_3.txt";
+        let input = "./samples/sample_01_3.txt";
         let result = process_part1(input);
         assert_eq!(result, "1");
     }
 
     #[test]
     fn part1_works_01_4() {
-        let input = "./sample_01_4.txt";
+        let input = "./samples/sample_01_4.txt";
         let result = process_part1(input);
         assert_eq!(result, "1");
     }
@@ -161,35 +161,35 @@ mod tests {
     //Two
     #[test]
     fn part1_works_02_1() {
-        let input = "./sample_02_1.txt";
+        let input = "./samples/sample_02_1.txt";
         let result = process_part1(input);
         assert_eq!(result, "2");
     }
 
     #[test]
     fn part1_works_02_2() {
-        let input = "./sample_02_2.txt";
+        let input = "./samples/sample_02_2.txt";
         let result = process_part1(input);
         assert_eq!(result, "2");
     }
 
     #[test]
     fn part1_works_02_3() {
-        let input = "./sample_02_3.txt";
+        let input = "./samples/sample_02_3.txt";
         let result = process_part1(input);
         assert_eq!(result, "2");
     }
 
     #[test]
     fn part1_works_02_4() {
-        let input = "./sample_02_4.txt";
+        let input = "./samples/sample_02_4.txt";
         let result = process_part1(input);
         assert_eq!(result, "2");
     }
     //Five
     #[test]
     fn part1_works_05() {
-        let input = "./sample_05.txt";
+        let input = "./samples/sample_05.txt";
         let result = process_part1(input);
         assert_eq!(result, "5");
     }
@@ -197,15 +197,66 @@ mod tests {
     //Thirty
     #[test]
     fn part1_works_30() {
-        let input = "./sample_30.txt";
+        let input = "./samples/sample_30.txt";
         let result = process_part1(input);
         assert_eq!(result, "30");
     }
 
-    // #[test]
-    // fn part2_works() {
-    //     let input = "./sample.txt";
-    //     let result = process_part2(input);
-    //     assert_eq!(result, "0");
-    // }
+    // Part 2
+
+    #[test]
+    fn part2_works_01_1() {
+        let input = "./samples/sample_p2_01_1.txt";
+        let result = process_part2(input);
+        assert_eq!(result, "1");
+    }
+
+    #[test]
+    fn part2_works_01_2() {
+        let input = "./samples/sample_p2_01_2.txt";
+        let result = process_part2(input);
+        assert_eq!(result, "1");
+    }
+
+    #[test]
+    fn part2_works_01_3() {
+        let input = "./samples/sample_p2_01_3.txt";
+        let result = process_part2(input);
+        assert_eq!(result, "1");
+    }
+
+    #[test]
+    fn part2_works_01_4() {
+        let input = "./samples/sample_p2_01_4.txt";
+        let result = process_part2(input);
+        assert_eq!(result, "1");
+    }
+
+    #[test]
+    fn part2_works_05_1() {
+        let input = "./samples/sample_p2_05_1.txt";
+        let result = process_part2(input);
+        assert_eq!(result, "5");
+    }
+
+    #[test]
+    fn part2_works_06_1() {
+        let input = "./samples/sample_p2_06_1.txt";
+        let result = process_part2(input);
+        assert_eq!(result, "6");
+    }
+
+    #[test]
+    fn part2_works_06_2() {
+        let input = "./samples/sample_p2_06_2.txt";
+        let result = process_part2(input);
+        assert_eq!(result, "6");
+    }
+
+    #[test]
+    fn part2_works_196_1() {
+        let input = "./samples/sample_p2_196_1.txt";
+        let result = process_part2(input);
+        assert_eq!(result, "196");
+    }
 }
