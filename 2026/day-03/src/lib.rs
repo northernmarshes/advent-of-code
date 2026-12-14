@@ -26,9 +26,10 @@ pub fn rotate_matrix(mut matrix: Vec<Vec<i8>>) -> Vec<Vec<i8>> {
     let mut n = matrix[0].len();
     let mut row = 0;
     let mut col = 0;
-    let mut curr;
 
     while row < m && col < n {
+        let mut curr;
+
         if row + 1 == m || col + 1 == n {
             break;
         }
@@ -37,7 +38,7 @@ pub fn rotate_matrix(mut matrix: Vec<Vec<i8>>) -> Vec<Vec<i8>> {
 
         // Top row
         for i in col..n {
-            curr = matrix[i][n - 1];
+            curr = matrix[row][i];
             matrix[row][i] = prev;
             prev = curr;
         }
@@ -53,7 +54,7 @@ pub fn rotate_matrix(mut matrix: Vec<Vec<i8>>) -> Vec<Vec<i8>> {
 
         // Bottom
         if row < m {
-            for i in ((n - 1)..(col - 1)).rev() {
+            for i in ((col)..=(n - 1)).rev() {
                 curr = matrix[m - 1][i];
                 matrix[m - 1][i] = prev;
                 prev = curr;
@@ -63,7 +64,8 @@ pub fn rotate_matrix(mut matrix: Vec<Vec<i8>>) -> Vec<Vec<i8>> {
 
         // Left
         if col < n {
-            for i in ((m - 1)..(row - 1)).rev() {
+            for i in ((row)..=(m - 1)).rev() {
+                println!("Counting down: {}", i);
                 curr = matrix[i][col];
                 matrix[i][col] = prev;
                 prev = curr;
